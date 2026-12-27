@@ -1,0 +1,20 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE IF NOT EXISTS users (
+  username TEXT PRIMARY KEY, salt BYTEA NOT NULL, hash BYTEA NOT NULL);
+CREATE TABLE IF NOT EXISTS questions (
+  id SERIAL PRIMARY KEY, title TEXT UNIQUE NOT NULL, category TEXT NOT NULL,
+  cutoff_at TIMESTAMPTZ NOT NULL, resolved_at TIMESTAMPTZ,
+  outcome BOOLEAN NOT NULL, source TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS documents (
+  id SERIAL PRIMARY KEY, title TEXT UNIQUE NOT NULL, body TEXT NOT NULL,
+  published_at TIMESTAMPTZ NOT NULL, source TEXT NOT NULL, embedding VECTOR(384));
+CREATE TABLE IF NOT EXISTS predictions (
+  question_id INT REFERENCES questions(id), agent TEXT NOT NULL,
+  probability DOUBLE PRECISION NOT NULL CHECK (probability BETWEEN 0 AND 1),
+  trace JSONB NOT NULL DEFAULT '{}', created_at TIMESTAMPTZ DEFAULT now(),
+  PRIMARY KEY (question_id, agent));
+CREATE TABLE IF NOT EXISTS jobs (
+  id SERIAL PRIMARY KEY, question_id INT REFERENCES questions(id), agent TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending', attempts INT NOT NULL DEFAULT 0,
+  lease_until TIMESTAMPTZ, UNIQUE (question_id, agent));
+CREATE TABLE IF NOT EXISTS asks (created_at TIMESTAMPTZ DEFAULT now());
