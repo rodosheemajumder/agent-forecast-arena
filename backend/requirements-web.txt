@@ -1,0 +1,9 @@
+psycopg[binary]>=3.2
+python-dotenv
+fastapi
+uvicorn
+numpy
+fastembed
+langgraph
+ollama
+openai
