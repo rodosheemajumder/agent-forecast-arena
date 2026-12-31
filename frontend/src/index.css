@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1020; color: #e2e8f0; font-family: system-ui, sans-serif; }
+main { max-width: 1300px; margin: auto; padding: 24px; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+h1 { color: #a5b4fc; }
+.layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; align-items: start; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: cd frontend; margin-bottom: 16px; }
+.card { background: #151c32; border: 1px solid #27314f; border-radius: 16px; padding: 18px; }
+.big { font-size: 30px; font-weight: 700; color: #a5b4fc; }
+.note { color: #94a3b8; font-size: 13px; }
+.text { white-space: pre-wrap; line-height: 1.6; }
+input, textarea, select { width: 100%; margin-bottom: 10px; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #0b1020; color: inherit; font: inherit; }
+button { padding: 12px 18px; border: 0; border-radius: 10px; background: #6366f1; color: white; cursor: pointer; }
+.login { max-width: 400px; margin: 10vh auto; text-align: center; }
+.login button { width: 100%; }
+button.link { background: none; color: #a5b4fc; }
+@media (max-width: 900px) { .layout, .grid { grid-template-columns: minmax(0, 1fr); } }
