@@ -10,6 +10,28 @@ from app.stats import interval
 
 app = FastAPI()
 
+import subprocess, sys, threading
+
+def bootstrap():
+    def run(name):
+        subprocess.run([sys.executable, "-m", f"app.{name}"], cwd=ROOT / "backend")
+
+    def count(source):
+        with connect() as c:
+            return c.execute("SELECT count(*) FROM questions WHERE source=%s",
+                             (source,)).fetchone()[0]
+
+    with connect() as c:
+        c.execute((ROOT / "db" / "schema.sql").read_text())
+    if count("synthetic") == 0:
+        run("seed")
+    if count("manifold") == 0:
+        run("import_manifold")
+    run("enqueue")
+    run("worker")
+
+threading.Thread(target=bootstrap, daemon=True).start()
+
 class User(BaseModel):
     username: str = Field(pattern=r"^[A-Za-z0-9_]{3,20}$")
     password: str = Field(min_length=8, max_length=100)
@@ -68,6 +90,11 @@ def ask_agent(body: Ask):
         if c.execute("SELECT count(*) FROM asks WHERE created_at > now() - interval '1 day'").fetchone()[0] >= 100:
             raise HTTPException(429, "Daily limit reached")
         c.execute("INSERT INTO asks DEFAULT VALUES")
+    from app.wiki import fetch
+    try:
+        fetch(body.question)
+    except Exception as e:
+        print("Wikipedia fetch failed:", e)
     from app.agents import build
     return build(body.workflow).invoke({
         "question": body.question, "cutoff": datetime.now(timezone.utc).isoformat(),

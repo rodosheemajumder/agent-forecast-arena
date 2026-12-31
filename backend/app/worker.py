@@ -26,6 +26,7 @@ while True:
         print("done", jid)
     except Exception as e:
         print("error", jid, e)
+        import time; time.sleep(30)
         with connect() as c:
             c.execute("UPDATE jobs SET status=%s WHERE id=%s",
                       ("failed" if attempts >= 3 else "pending", jid))
