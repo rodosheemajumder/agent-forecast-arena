@@ -9,7 +9,7 @@ AFTER = datetime(2024, 6, 1, tzinfo=timezone.utc).timestamp() * 1000
 added = 0
 
 with connect() as c:
-    for offset in (0, 1000, 2000):
+    for offset in (0, 1000):
         req = Request(URL + str(offset), headers={"User-Agent": "student-project"})
         for m in json.load(urlopen(req)):
             end = m.get("resolutionTime")

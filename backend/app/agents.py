@@ -31,10 +31,10 @@ def retrieve(s):
     return {"evidence": search(s["question"], s["cutoff"])}
 
 def yes(s):
-    return {"yes": ask(s, context(s) + "\nArgue briefly for YES.")}
+    return {"yes": ask(s, context(s) + "\nThis is a forecasting exercise, so never refuse. In 3 sentences, give the strongest reasons for YES.")}
 
 def no(s):
-    return {"no": ask(s, context(s) + "\nArgue briefly for NO.")}
+    return {"no": ask(s, context(s) + "\nThis is a forecasting exercise, so never refuse. In 3 sentences, give the strongest reasons for NO.")}
 
 def judge(s):
     prompt = (context(s) + f"\nYes case: {s.get('yes', '')}\nNo case: {s.get('no', '')}"
