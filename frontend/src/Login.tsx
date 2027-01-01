@@ -17,7 +17,7 @@ export default function Login({ onLogin }: { onLogin: (t: string) => void }) {
 
   return (
     <div className="login card">
-      <h1>Agent Forecast Evaluator</h1>
+      <h1>Agent Forecast Arena</h1>
       <p className="note">Measure which AI agent forecasts best.</p>
       <input placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} />
       <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} />

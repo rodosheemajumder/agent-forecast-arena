@@ -50,7 +50,7 @@ export default function Dashboard({ token, logout }: { token: string; logout: ()
 
   return (
     <main>
-      <header><h1>Agent Forecast Evaluator</h1><button onClick={logout}>Log out</button></header>
+      <header><h1>Agent Forecast Arena</h1><button onClick={logout}>Log out</button></header>
       <select value={source} onChange={e => setSource(e.target.value)}>
         <option value="synthetic">Synthetic data (demo only)</option>
         <option value="manifold">Real Manifold questions</option>
